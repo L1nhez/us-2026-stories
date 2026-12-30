@@ -1,0 +1,51 @@
+﻿<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мы вдвоём · 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#310e20;color:#fff4db;font:16px Arial;overflow:hidden}main{height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:4vh 6vw;background:radial-gradient(ellipse at 50% 62%,#ca344f,#880d31 56%,#490c24);transition:background .6s}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}header,small{font:12px monospace;letter-spacing:2px;text-transform:uppercase}nav{margin-top:16px}i{height:3px;background:currentColor;flex:1;border-radius:4px}section{align-self:center;text-align:center;animation:enter .72s both;position:relative}h1{font:italic clamp(40px,min(10vw,11vh),132px)/.99 Georgia;letter-spacing:-.055em;margin:20px auto;max-width:12em}p{font:clamp(17px,2.7vh,25px)/1.35 Georgia;max-width:26em;margin:18px auto}button,label{cursor:pointer;border:1px solid;border-radius:40px;padding:14px 21px;color:inherit;background:transparent;font:inherit}button:last-child{background:#fff1d7;color:#650e29;border-color:transparent}button:hover,label:hover{transform:translateY(-2px)}svg{width:min(72vw,43vh);display:block;margin:auto;overflow:visible}g{animation:beat 2.4s infinite;transform-origin:center}ellipse{stroke-dasharray:640;animation:draw 2s both}aside{display:flex;gap:1%;align-items:end;height:24vh;max-width:610px;margin:32px auto}b{flex:1;background:currentColor;border-radius:14px 14px 2px 2px;animation:grow .8s both;transform-origin:bottom;position:relative}em{position:absolute;top:104%;left:0;width:100%;font:12px monospace}article{display:flex;justify-content:center;margin:5vh auto}img{width:min(26vw,27vh);aspect-ratio:3/4;object-fit:cover;border:7px solid ivory;border-bottom-width:26px;transform:rotate(-8deg);box-shadow:0 10px 24px #34001055}img:nth-child(2){transform:rotate(5deg) translateY(-8%)}img:nth-child(3){transform:rotate(12deg)}dialog{width:min(430px,94vw);background:#fff2dc;color:#66142b;border:none;border-radius:22px;padding:24px}dialog::backdrop{background:#220819aa}input,textarea{width:100%;margin:8px 0 18px;font:inherit}textarea{height:100px}#edit{font:13px Arial;padding:9px 13px} @keyframes enter{from{opacity:0;transform:translateY(25px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes beat{50%{transform:scale(1.07)}}@keyframes draw{from{stroke-dashoffset:640}}@media(max-height:520px){svg,article{display:none}h1,p{margin:8px auto}main{padding:2vh 4vw}button{padding:8px 16px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<body><main><div><header><span>♥ &nbsp; Мы / 2026</span><small id="status"></small></header><nav></nav></div><section></section><footer><button id="prev" aria-label="Назад">←</button><button id="edit">Собрать свою</button><button id="next"></button></footer></main>
+<dialog><form><h2>Ваш год</h2>Экспорт одного чата Telegram<input required type="file" accept=".json" id="chat">До трёх любимых фото (по желанию)<input type="file" multiple accept="image/*" id="pics">Письмо в финале<textarea maxlength="150" id="letter">Я люблю, что любую мелочь мне первым делом хочется рассказать тебе. Давай и в следующем году так же?</textarea><p style="font:14px Arial">Всё обрабатывается в браузере. В готовый файл попадут статистика, выбранные фото и письмо. Храни его у себя.</p><button type="button" id="closeForm">Закрыть</button> <button>Собрать</button></form></dialog>
+<script id="data" type="application/json">null</script>
+<script>
+const $=s=>document.querySelector(s), demo={total:28416,days:346,peak:'14 июля',count:528,months:[1800,2100,2300,1900,2600,2500,3516,2700,2300,1800,2400,2500],love:317,photos:[],end:$('#letter').value}
+let d=JSON.parse($('#data').textContent)||demo,k=0
+const heart=`<svg viewBox="0 0 320 210" aria-hidden="true"><defs><radialGradient id="r" cx=".35" cy=".2" r=".8"><stop stop-color="#fff5c8"/><stop offset=".28" stop-color="#ffacaf"/><stop offset=".77" stop-color="#fa4867"/><stop offset="1" stop-color="#9d002c"/></radialGradient></defs><g><path fill="url(#r)" d="M160 194C-44 66 109 -28 160 54C220 -33 353 75 160 194"/></g><ellipse cx="160" cy="111" rx="151" ry="36" transform="rotate(-16 160 111)" stroke="ivory" fill="none"/><text x="275" y="58" fill="ivory" font-size="33">✦</text><text x="42" y="95" fill="ivory" font-size="24">✧</text></svg>`
+function show(n){
+let m=d.months.indexOf(Math.max(...d.months)),rows=[
+['Для тебя', 'Мы вдвоём', 'Один год в нашей переписке',heart],
+['За весь год',d.total.toLocaleString('ru'),'Столько сообщений мы отправили друг другу.',''],
+['Наш календарь',d.days+' из 365','Столько дней в чате было хотя бы одно сообщение.', '<aside>'+d.months.map((v,j)=>'<b style="height:'+100*v/d.months[m]+'%;opacity:'+(j===m?1:.42)+'" title="'+v+'"><em>'+'ЯФМАМИИАСОНД'[j]+'</em></b>').join('')+'</aside>'],
+['Самый разговорчивый день',d.peak,'Сообщений за сутки — '+d.count+'. Помнишь, о чём мы тогда говорили?',''],
+...(d.love?[['Одно особенное слово','«Люблю»','Сообщений с этим словом — '+d.love+'.',heart]]:[]),
+...(d.photos.length?[['Из любимого','Мы в кадре','','<article>'+d.photos.map(src=>'<img alt="Наше фото" src="'+src+'">').join('')+'</article>']]:[]),
+['31 декабря • 2026','Люблю тебя',d.end,'']]
+k=(n+rows.length)%rows.length
+let [tag,title,msg,art]=rows[k],s=document.createElement('section')
+s.innerHTML='<small>'+tag+'</small>'+art+'<h1>'+title+'</h1><p></p>';s.querySelector('p').textContent=msg;$('section').replaceWith(s)
+$('main').style.cssText=k%3===1?'background:#ffe5cf;color:#951335':k%3===2?'background:#29162f;color:#ffb6bc':''
+$('nav').innerHTML=rows.map((_,j)=>'<i style="opacity:'+(j<=k?1:.23)+'"></i>').join('')
+$('#status').textContent=(d===demo?'Демо · ':'')+(k+1)+' / '+rows.length
+$('#prev').style.visibility=k?'visible':'hidden';$('#next').textContent=k===0?'Открыть →':k===rows.length-1?'Сначала ↻':'Дальше →'
+}
+$('#next').onclick=()=>show(k+1);$('#prev').onclick=()=>show(k-1)
+onkeydown=e=>{if(!$('dialog').open){if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft'&&k)show(k-1)}}
+let x;$('main').ontouchstart=e=>x=e.touches[0].clientX;$('main').ontouchend=e=>{let a=x-e.changedTouches[0].clientX;if(Math.abs(a)>55&&(a>0||k))show(k+Math.sign(a))}
+$('#edit').onclick=()=>$('dialog').showModal();$('#closeForm').onclick=()=>$('dialog').close()
+$('form').onsubmit=async e=>{
+e.preventDefault()
+try{
+let a=JSON.parse(await $('#chat').files[0].text()).messages.filter(t=>t.type==='message'&&/^2026-/.test(t.date))
+if(!a.length)throw Error()
+let days={},months=Array(12).fill(0),love=0,photos=[]
+for(let t of a){let day=t.date.slice(0,10);days[day]=(days[day]||0)+1;months[+day.slice(5,7)-1]++
+if(/(^|[^а-яё])люблю($|[^а-яё])/i.test([t.text].flat().map(v=>typeof v==='string'?v:v?.text).join('')))love++}
+let peak=Object.keys(days).sort((a,b)=>days[b]-days[a])[0]
+for(let f of Array.from($('#pics').files).slice(0,3)){let im=await createImageBitmap(f),c=document.createElement('canvas'),r=Math.min(1,1200/Math.max(im.width,im.height));c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photos.push(c.toDataURL('image/jpeg',.84));im.close()}
+d={total:a.length,days:Object.keys(days).length,peak:new Date(peak+'T12:00').toLocaleDateString('ru',{month:'long',day:'numeric'}),count:days[peak],months,love,photos,end:$('#letter').value}
+$('dialog').close();show(0);$('#edit').textContent='Скачать HTML';$('#edit').onclick=()=>{
+let copy=document.documentElement.cloneNode(true);copy.querySelector('#data').textContent=JSON.stringify(d).replaceAll('<','\\u003c');copy.querySelector('#edit').hidden=true
+let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));link.download='us-2026.html';link.click()}
+}catch{alert('Проверь result.json одного чата за 2026 год и формат фото. Попробуй JPEG или PNG.')}}
+show(0)
+</script></body></html>
